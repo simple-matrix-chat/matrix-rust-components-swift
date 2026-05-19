@@ -1,9 +1,9 @@
 // swift-tools-version:5.9
 // The swift-tools-version declares the minimum version of Swift required to build this package.
 import PackageDescription
-let checksum = "4ae99848512e56776af9191c117954cf88f7742cca3ac989e402c2db7b4d9043"
-let version = "26.04.01-api-aliases.2"
-let url = "https://gitlab.com/venz-production/matrix-rust-components-swift/-/releases/\(version)/downloads/MatrixSDKFFI.xcframework.zip"
+let checksum = "8cebe9b61d0b7ed4afa46f2c553a9fdbd70e679783ffc1fd86773bba2aa2f9e9"
+let version = "26.04.01-api-aliases.3"
+let url = "https://github.com/simple-matrix-chat/matrix-rust-components-swift/releases/download/\(version)/MatrixSDKFFI.xcframework.zip"
 let package = Package(
     name: "MatrixRustSDK",
     platforms: [
