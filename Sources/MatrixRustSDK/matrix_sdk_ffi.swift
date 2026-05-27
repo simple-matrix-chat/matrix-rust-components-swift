@@ -669,7 +669,7 @@ fileprivate struct FfiConverterDuration: FfiConverterRustBuffer {
  * secure channel is indeed secure.
  */
 public protocol CheckCodeSenderProtocol: AnyObject, Sendable {
-    
+
     /**
      * Send the [`CheckCode`].
      *
@@ -680,7 +680,7 @@ public protocol CheckCodeSenderProtocol: AnyObject, Sendable {
      * * `check_code` - The check code in digits representation.
      */
     func send(code: UInt8) async throws 
-    
+
 }
 /**
  * Used to pass back the [`CheckCode`] entered by the user to verify that the
@@ -3755,6 +3755,12 @@ public protocol ClientBuilderProtocol: AnyObject, Sendable {
     func addRootCertificates(certificates: [Data])  -> ClientBuilder
     
     /**
+     * Rewrite Matrix Client-Server and media API paths to application aliases
+     * before sending requests.
+     */
+    func appApiAliasesEnabled(enabled: Bool)  -> ClientBuilder
+
+    /**
      * Automatically create a backup version if no backup exists.
      */
     func autoEnableBackups(autoEnableBackups: Bool)  -> ClientBuilder
@@ -3944,6 +3950,19 @@ open func addRootCertificates(certificates: [Data]) -> ClientBuilder  {
     uniffi_matrix_sdk_ffi_fn_method_clientbuilder_add_root_certificates(
             self.uniffiCloneHandle(),
         FfiConverterSequenceData.lower(certificates),$0
+    )
+})
+}
+
+    /**
+     * Rewrite Matrix Client-Server and media API paths to application aliases
+     * before sending requests.
+     */
+open func appApiAliasesEnabled(enabled: Bool) -> ClientBuilder  {
+    return try!  FfiConverterTypeClientBuilder_lift(try! rustCall() {
+    uniffi_matrix_sdk_ffi_fn_method_clientbuilder_app_api_aliases_enabled(
+            self.uniffiCloneHandle(),
+        FfiConverterBool.lower(enabled),$0
     )
 })
 }
@@ -53212,6 +53231,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_add_root_certificates() != 60910) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_app_api_aliases_enabled() != 8230) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_auto_enable_backups() != 19978) {
