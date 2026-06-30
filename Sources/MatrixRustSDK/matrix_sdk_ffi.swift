@@ -14778,6 +14778,11 @@ public protocol SyncServiceBuilderProtocol: AnyObject, Sendable {
     func finish() async throws  -> SyncService
     
     /**
+     * Whether to run the encryption sync alongside the room list sync.
+     */
+    func withEncryptionSync(enabled: Bool)  -> SyncServiceBuilder
+    
+    /**
      * Enable the "offline" mode for the [`SyncService`].
      */
     func withOfflineMode()  -> SyncServiceBuilder
@@ -14853,6 +14858,18 @@ open func finish()async throws  -> SyncService  {
             liftFunc: FfiConverterTypeSyncService_lift,
             errorHandler: FfiConverterTypeClientError_lift
         )
+}
+    
+    /**
+     * Whether to run the encryption sync alongside the room list sync.
+     */
+open func withEncryptionSync(enabled: Bool) -> SyncServiceBuilder  {
+    return try!  FfiConverterTypeSyncServiceBuilder_lift(try! rustCall() {
+    uniffi_matrix_sdk_ffi_fn_method_syncservicebuilder_with_encryption_sync(
+            self.uniffiCloneHandle(),
+        FfiConverterBool.lower(enabled),$0
+    )
+})
 }
     
     /**
@@ -51625,6 +51642,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_matrix_sdk_ffi_checksum_method_syncservicebuilder_finish() != 29725) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_matrix_sdk_ffi_checksum_method_syncservicebuilder_with_encryption_sync() != 17801) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_matrix_sdk_ffi_checksum_method_syncservicebuilder_with_offline_mode() != 48885) {
